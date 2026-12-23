@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Navigation System - Live Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Campus Navigation & Event Management</h1>
+    <p class="subtitle">Interactive web demo (Python + Flask)</p>
+
+    <div class="grid">
+      <!-- Shortest Path -->
+      <div class="card">
+        <h2>Shortest Path (Dijkstra)</h2>
+        <div class="form-row">
+          <select id="source">
+            <option value="ICT">ICT - ICT Building</option>
+            <option value="ENG" selected>ENG - Engineering</option>
+            <option value="MSC">MSC - MacEwan Student Centre</option>
+            <option value="TFDL">TFDL - Taylor Family Digital Library</option>
+            <option value="LIB">LIB - Library Annex</option>
+            <option value="HNSC">HNSC - Health Sciences</option>
+          </select>
+          <select id="destination">
+            <option value="ICT">ICT - ICT Building</option>
+            <option value="ENG">ENG - Engineering</option>
+            <option value="MSC">MSC - MacEwan Student Centre</option>
+            <option value="TFDL">TFDL - Taylor Family Digital Library</option>
+            <option value="LIB" selected>LIB - Library Annex</option>
+            <option value="HNSC">HNSC - Health Sciences</option>
+          </select>
+        </div>
+        <button onclick="findRoute()">Find Route</button>
+        <div class="result" id="route-result"></div>
+      </div>
+
+      <!-- Undo Navigation (Stack) -->
+      <div class="card">
+        <h2>Undo Navigation (Stack)</h2>
+        <p class="desc">Pops the last route from your navigation history.</p>
+        <button onclick="undoRoute()">Undo Last Route</button>
+        <div class="result" id="undo-result"></div>
+      </div>
+
+      <!-- Bookings (Sorted List) -->
+      <div class="card">
+        <h2>Bookings for a Day</h2>
+        <div class="form-row">
+          <input type="date" id="booking-date" value="2026-04-20">
+        </div>
+        <button onclick="getBookings()">Show Bookings</button>
+        <div class="result" id="booking-result"></div>
+      </div>
+
+      <!-- Service Requests (Priority Queue) -->
+      <div class="card">
+        <h2>Service Queue (Priority Queue)</h2>
+        <button onclick="peekService()">Peek Next</button>
+        <button onclick="serveService()">Serve Next</button>
+        <div class="result" id="service-result"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
